@@ -22,7 +22,7 @@ This plugin requires Kirby 4.x and newer.
 
 ### Composer
 
-   composer require tan3/kirby-edit-button
+    composer require tan3/kirby-edit-button
 
 ### Copy and Paste
 
