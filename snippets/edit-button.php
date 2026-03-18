@@ -1,0 +1,37 @@
+<div id="edit-container" data-page-id="<?= $page->id() ?>">
+  <template id="edit-template">
+    <a href="{url}" target="_blank" style="position: fixed; display: flex; align-items: center; justify-content: center; bottom: 1.5rem; right: 1.5rem; width: 2.5rem; height: 2.5rem; background: #000; border-radius: 50%;">
+      <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" fill="#ffffff"
+         viewBox="0 0 20 20" enable-background="new 0 0 20 20" xml:space="preserve" style="width: 1.5rem; height: 1.5rem;">
+      <path d="M14.69,2.661c-1.894-1.379-3.242-1.349-3.754-1.266c-0.144,0.023-0.265,0.106-0.35,0.223l-4.62,6.374l-2.263,3.123
+        c-0.277,0.382-0.437,0.836-0.462,1.307l-0.296,5.624c-0.021,0.405,0.382,0.698,0.76,0.553l5.256-2.01
+        c0.443-0.17,0.828-0.465,1.106-0.849l1.844-2.545l5.036-6.949c0.089-0.123,0.125-0.273,0.1-0.423
+        C16.963,5.297,16.56,4.021,14.69,2.661z M8.977,15.465l-2.043,0.789c-0.08,0.031-0.169,0.006-0.221-0.062
+        c-0.263-0.335-0.576-0.667-1.075-1.03c-0.499-0.362-0.911-0.558-1.31-0.706c-0.08-0.03-0.131-0.106-0.126-0.192l0.122-2.186
+        l0.549-0.755c0,0,1.229-0.169,2.833,0.998c1.602,1.166,1.821,2.388,1.821,2.388L8.977,15.465z"/>
+      </svg>
+    </a>
+  </template>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById('edit-container');
+    const template = document.getElementById('edit-template');
+    const pageId = container.dataset.pageId;
+
+    try {
+      const response = await fetch(`/check-auth?id=${encodeURIComponent(pageId)}`);
+      const data = await response.json();
+
+      if (data.isLoggedIn) {
+        const clone = template.content.cloneNode(true);
+        const link = clone.querySelector('a');
+        link.href = data.editUrl;
+        container.appendChild(clone);
+      }
+    } catch (e) {
+      console.error("Auth-Check failed", e);
+    }
+  });
+</script>
